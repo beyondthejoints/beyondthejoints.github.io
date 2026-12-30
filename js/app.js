@@ -18,7 +18,8 @@
     ['symptoms', 'Signs & Symptoms', 'العلامات والأعراض'],
     ['myths', 'Myths vs Facts', 'خرافات وحقائق'],
     ['beyond', 'Beyond the Joints', 'أبعد من المفاصل'],
-    ['living', 'Living with RA', 'الحياة مع الروماتويد']
+    ['living', 'Living with RA', 'الحياة مع الروماتويد'],
+    ['about', 'About', 'عن المشروع']
   ];
   var member = null;
   try { member = JSON.parse(store.get('btj-club') || 'null'); } catch (e) {}
@@ -41,8 +42,7 @@
     $('#chrome-bottom').innerHTML =
       '<footer class="foot">' + WAVE('#6b276b') + '<div class="wrap"><div class="cols"><div>' + logo() +
       '<p>' + tr('Understanding the chronic autoimmune disease that affects more than just joints.', 'لنفهم المرض المناعي الذاتي المزمن الذي يؤثر في أكثر من المفاصل.') + '</p></div>' +
-      '<div><h4>' + tr('Explore', 'استكشف') + '</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '.html">' + tr(n[1], n[2]) + '</a></li>'; }).join('') +
-      '<li><a href="about.html">' + tr('About the project', 'عن المشروع') + '</a></li></ul></div>' +
+      '<div><h4>' + tr('Explore', 'استكشف') + '</h4><ul>' + NAV.map(function (n) { return '<li><a href="' + n[0] + '.html">' + tr(n[1], n[2]) + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h4>' + tr('Important', 'تنبيه مهم') + '</h4><p>' + tr('This website is for awareness and education. It does not give medical advice and cannot diagnose. If you have symptoms, please see a doctor.', 'هذا الموقع للتوعية والتثقيف، ولا يقدّم نصيحة طبية ولا يغني عن التشخيص. إذا كانت لديك أعراض فراجع الطبيب.') + '</p>' +
       '<p style="margin-top:10px"><a href="about.html#references">' + tr('Sources', 'المصادر') + '</a></p></div></div>' +
       '<p class="fine">' + tr('A senior capstone project by Salwa Bawazir, Department of Visual Communication, Dar Al-Hekma University, 2026.', 'مشروع تخرّج من إعداد سلوى باوزير، قسم الاتصال البصري، جامعة دار الحكمة، 2026.') + '</p></div></footer>';
@@ -57,24 +57,65 @@
     $$('[data-arrow]').forEach(function (el) { if (!$('.arrow', el)) el.insertAdjacentHTML('beforeend', ARROW); });
   }
 
+  /* ---------- Jo the joint + confetti ---------- */
+  function joSvg(mood) {
+    var mouth = mood === 'wow' ? '<ellipse cx="60" cy="87" rx="5.5" ry="6.5" fill="#1f2048"/>' : mood === 'sad' ? '<path d="M52 89q8-8 16 0" fill="none" stroke="#1f2048" stroke-width="3.2" stroke-linecap="round"/>' : '<path d="M50 83q10 11 20 0" fill="none" stroke="#1f2048" stroke-width="3.2" stroke-linecap="round"/>';
+    var shape = '<circle cx="41" cy="30" r="22"/><circle cx="79" cy="30" r="22"/><circle cx="41" cy="122" r="22"/><circle cx="79" cy="122" r="22"/><rect x="36" y="30" width="48" height="92" rx="10"/>';
+    return '<svg viewBox="0 0 120 152" aria-hidden="true"><path class="jo-arm" d="M86 84l18-16" fill="none" stroke="#8e3a8c" stroke-width="7" stroke-linecap="round"/><path d="M34 84 18 96" fill="none" stroke="#8e3a8c" stroke-width="7" stroke-linecap="round"/>' +
+      '<g fill="#8e3a8c" stroke="#8e3a8c" stroke-width="8">' + shape + '</g><g fill="#fdeee9">' + shape + '</g>' +
+      '<ellipse cx="40" cy="82" rx="7" ry="4.5" fill="#f59ab0" opacity=".75"/><ellipse cx="80" cy="82" rx="7" ry="4.5" fill="#f59ab0" opacity=".75"/>' +
+      '<g class="jo-eyes" fill="#1f2048"><circle cx="48" cy="70" r="5"/><circle cx="72" cy="70" r="5"/></g><circle cx="49.6" cy="68.4" r="1.6" fill="#fff"/><circle cx="73.6" cy="68.4" r="1.6" fill="#fff"/>' + mouth + '</svg>';
+  }
+  var jo = (function () {
+    var el = document.createElement('div'); el.className = 'jo';
+    el.innerHTML = '<div class="jo-bubble" role="status" hidden></div><button type="button" class="jo-btn"></button><button type="button" class="jo-x">&times;</button>';
+    document.body.appendChild(el);
+    var bub = $('.jo-bubble', el), btn = $('.jo-btn', el), t, n = -1;
+    function say(text, mood, ms) {
+      btn.innerHTML = joSvg(mood); bub.textContent = text; bub.hidden = false;
+      el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop');
+      clearTimeout(t); t = setTimeout(function () { bub.hidden = true; btn.innerHTML = joSvg(); }, ms || 6500);
+    }
+    btn.innerHTML = joSvg();
+    btn.onclick = function () { var tips = D.jo[page] || D.jo.home; n = (n + 1) % tips.length; say(L(tips[n]), n % 2 ? 'wow' : ''); };
+    $('.jo-x', el).onclick = function () { el.remove(); };
+    return { say: say, label: function () { btn.setAttribute('aria-label', tr('Jo the joint: tap for a tip', 'جو المفصل: اضغط للحصول على معلومة')); $('.jo-x', el).setAttribute('aria-label', tr('Hide Jo', 'إخفاء جو')); bub.hidden = true; },
+      hello: function () { setTimeout(function () { if (store.get('btj-jo-met')) btn.onclick(); else { store.set('btj-jo-met', '1'); say(L(D.jo.hello), 'wow', 8000); } }, 1400); } };
+  })();
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var box = document.createElement('div'); box.className = 'confetti'; box.setAttribute('aria-hidden', 'true');
+    var cols = ['#8e3a8c', '#eb1348', '#d4b3d5', '#3e5ab1', '#f9c5d1', '#982691'];
+    for (var i = 0; i < 70; i++) box.insertAdjacentHTML('beforeend', '<i style="left:' + Math.random() * 100 + '%;background:' + cols[i % cols.length] + ';--r:' + (Math.random() * 720 - 360) + 'deg;--x:' + (Math.random() * 160 - 80) + 'px;animation-delay:' + Math.random() * .5 + 's;animation-duration:' + (1.8 + Math.random() * 1.4) + 's;border-radius:' + (i % 3 ? '3px' : '50%') + '"></i>');
+    document.body.appendChild(box);
+    try { box.popover = 'manual'; box.showPopover(); } catch (e) {}
+    setTimeout(function () { box.remove(); }, 3800);
+  }
+
   /* ---------- parts ---------- */
   var parts = [];
   function part(sel, fn) { parts.push(function () { var el = $(sel); if (el) fn(el); }); }
 
+  var handTimer;
   part('#hand', function (el) {
-    var pos = [[55, 16], [39.4, 37.3], [28, 51], [53.9, 69.1]], cap = $('#hand-cap');
+    var pos = [[55, 16], [39.4, 37.3], [28, 51], [53.9, 69.1]], cap = $('#hand-cap'), cur = -1;
+    clearInterval(handTimer);
     $$('.spot', el).forEach(function (b) { b.remove(); });
     cap.innerHTML = '<b>' + tr('Tap a joint', 'اضغط على مفصل') + '</b>' + tr('Each red point has something to tell you.', 'لكل نقطة حمراء معلومة.');
+    function show(i) {
+      cur = i;
+      $$('.spot', el).forEach(function (s, k) { s.classList.toggle('on', k === i); });
+      cap.classList.remove('pop'); void cap.offsetWidth; cap.classList.add('pop');
+      cap.innerHTML = '<b>' + tr('Did you know?', 'هل تعلم؟') + ' ' + (i + 1) + '/4</b>' + L(D.handFacts[i]);
+    }
     pos.forEach(function (p, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'spot'; b.style.setProperty('--x', p[0] + '%'); b.style.setProperty('--y', p[1] + '%');
       b.setAttribute('aria-label', tr('Fact ', 'معلومة ') + (i + 1)); b.innerHTML = '<i></i>';
-      b.onclick = function () {
-        $$('.spot', el).forEach(function (s) { s.classList.toggle('on', s === b); });
-        cap.innerHTML = '<b>' + tr('Did you know?', 'هل تعلم؟') + ' ' + (i + 1) + '/4</b>' + L(D.handFacts[i]);
-      };
+      b.onclick = function () { clearInterval(handTimer); show(i); };
       el.appendChild(b);
     });
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) handTimer = setInterval(function () { if (!document.hidden) show((cur + 1) % 4); }, 4500);
   });
 
   part('#joint-box', function (box) {
@@ -152,7 +193,7 @@
     }).join('');
     $$('.myth', el).forEach(function (c) { $('.rev', c).onclick = function () { c.classList.add('open'); }; });
     var all = $('#myths-all');
-    if (all) all.onclick = function () { $$('.myth', el).forEach(function (c) { c.classList.add('open'); }); };
+    if (all) all.onclick = function () { $$('.myth', el).forEach(function (c) { c.classList.add('open'); }); jo.say(tr('Eight myths, gone!', 'ثماني خرافات انتهت!'), 'wow'); };
   });
 
   part('#quiz', function (el) {
@@ -165,6 +206,7 @@
       $$('.tf button', el).forEach(function (b) {
         b.onclick = function () {
           var said = b.dataset.v === '1', ok = said === q.a; res.push(ok);
+          jo.say(ok ? tr('Yes! You got it.', 'صح! أحسنت.') : tr('Not this time. Now you know!', 'ليس هذه المرة. الآن عرفت!'), ok ? 'wow' : 'sad', 3500);
           $$('.tf button', el).forEach(function (o) { o.disabled = true; if ((o.dataset.v === '1') === q.a) o.classList.add('ok'); else if (o === b) o.classList.add('no'); });
           $('.prog', el).outerHTML = prog();
           $('.fb', el).innerHTML = '<h3 class="' + (ok ? 'ok' : 'no') + '">' + (ok ? tr('Correct', 'إجابة صحيحة') : tr('Not quite', 'ليست صحيحة')) + '</h3><p>' + L(q.e) + '</p>' +
@@ -178,6 +220,8 @@
     }
     function done() {
       var s = res.filter(Boolean).length, n = D.quiz.length;
+      if (s >= 5) confetti();
+      jo.say(s === n ? tr('A perfect score! I am so proud.', 'علامة كاملة! أنا فخور بك.') : s >= 5 ? tr('Great job!', 'عمل رائع!') : tr('Good try. Explore a little and come back.', 'محاولة جيدة. استكشف قليلًا ثم عد.'), s >= 5 ? 'wow' : '');
       var msg = s === n ? tr('Perfect. You know RA better than most.', 'ممتاز. أنت تعرف الروماتويد أفضل من الأغلبية.') : s >= 5 ? tr('Well done. A few facts to brush up on.', 'أحسنت. بقيت بضع حقائق تستحق المراجعة.') : tr('That is exactly why this website exists. Explore and try again.', 'ولهذا السبب بالذات وُجد هذا الموقع. استكشف ثم حاول مرة أخرى.');
       el.innerHTML = '<div class="center"><div class="ring" style="--v:' + (s / n * 100) + '"><span>' + s + '/' + n + '</span></div><p class="q">' + msg + '</p>' +
         '<p class="muted">' + tr('In the project survey of 91 young adults, only 33% knew that smoking raises the risk of RA.', 'في استبيان المشروع الذي شمل 91 شابًا وشابة، لم يعرف سوى 33% أن التدخين يرفع خطر الإصابة بالروماتويد.') + '</p>' +
@@ -232,6 +276,63 @@
   });
   part('#tips', function (el) { el.innerHTML = D.tips.map(function (t) { return '<div class="card tip reveal"><h3>' + L(t.t) + '</h3><p>' + L(t.d) + '</p></div>'; }).join(''); });
 
+  var SECTIONS = ['understanding', 'symptoms', 'myths', 'beyond', 'living'], seen = [];
+  try { seen = JSON.parse(store.get('btj-seen') || '[]'); } catch (e) {}
+  if (SECTIONS.indexOf(page) > -1 && seen.indexOf(page) < 0) { seen.push(page); store.set('btj-seen', JSON.stringify(seen)); }
+  part('#seen-line', function (el) {
+    $$('.tile .seen').forEach(function (x) { x.remove(); });
+    $$('a.tile[href]').forEach(function (a) { if (seen.indexOf(a.getAttribute('href').split('.')[0]) > -1) a.insertAdjacentHTML('afterbegin', '<span class="seen">' + TICK + tr('Explored', 'تم الاستكشاف') + '</span>'); });
+    var n = seen.length, all = n >= SECTIONS.length;
+    el.innerHTML = '<span class="dots">' + SECTIONS.map(function (p) { return '<i class="' + (seen.indexOf(p) > -1 ? 'on' : '') + '"></i>'; }).join('') + '</span><span>' +
+      (all ? tr('You have explored every section.', 'استكشفت كل الأقسام.') : n ? tr('You have explored ' + n + ' of 5 sections.', 'استكشفت ' + n + ' من 5 أقسام.') : tr('Five sections to explore. Start anywhere.', 'خمسة أقسام للاستكشاف. ابدأ من أي قسم.')) + '</span>' +
+      (all && !member ? '<button type="button" class="btn" data-act="club">' + tr('Join the Beyond Club', 'انضم إلى نادي أبعد') + '</button>' : '');
+  });
+
+  part('#glossary', function (el) {
+    el.innerHTML = '<input type="search" class="search" placeholder="' + tr('Search a word, for example: flare', 'ابحث عن كلمة، مثل: نوبة') + '" aria-label="' + tr('Search the glossary', 'ابحث في المصطلحات') + '">' +
+      '<div class="grid g3 gl-grid">' + D.glossary.map(function (g) { return '<div class="card gl"><h3>' + L(g.w) + '</h3><p>' + L(g.d) + '</p></div>'; }).join('') + '</div><p class="muted gl-none" hidden>' + tr('No word matches. Try another one.', 'لا توجد كلمة مطابقة. جرّب كلمة أخرى.') + '</p>';
+    var inp = $('.search', el), cards = $$('.gl', el);
+    inp.oninput = function () {
+      var q = inp.value.trim().toLowerCase(), n = 0;
+      cards.forEach(function (c, i) { var g = D.glossary[i], hit = !q || (g.w.en + ' ' + g.w.ar + ' ' + g.d.en + ' ' + g.d.ar).toLowerCase().indexOf(q) > -1; c.hidden = !hit; if (hit) n++; });
+      $('.gl-none', el).hidden = n > 0;
+    };
+  });
+
+  part('#energy', function (el) {
+    var flare = false, picked = [], MAX = 12;
+    function cost(i) { return D.energy[i].c[flare ? 1 : 0]; }
+    function draw(note) {
+      var used = picked.reduce(function (t, i) { return t + cost(i); }, 0), left = MAX - used, undone = D.energy.length - picked.length;
+      var stuck = undone > 0 && D.energy.every(function (a, i) { return picked.indexOf(i) > -1 || cost(i) > left; }), msg;
+      if (!picked.length) msg = tr('Choose what you want to do today. Every activity costs energy.', 'اختر ما تريد فعله اليوم. كل نشاط يستهلك طاقة.');
+      else if (!undone) msg = tr('On a good day, everything fits. Now switch to a flare day and plan it again.', 'في اليوم الجيد يتّسع اليوم لكل شيء. انتقل الآن إلى يوم النوبة وخطّط من جديد.');
+      else if (stuck) msg = tr('Your energy is gone and ' + undone + ' things are still waiting. During a flare, people with RA make these choices every day. It is not laziness.', 'نفدت طاقتك وما زالت ' + undone + ' أنشطة تنتظر. في أيام النوبة يواجه المصابون بالروماتويد هذه الاختيارات كل يوم. هذا ليس كسلًا.');
+      else msg = tr('Keep going. What else matters today?', 'واصل. ما الذي يهمّك أيضًا اليوم؟');
+      if (stuck && flare) jo.say(tr('That is what fatigue feels like.', 'هكذا يكون الشعور بالتعب.'), 'sad', 4500);
+      el.innerHTML = '<div class="seg" role="group" aria-label="' + tr('Kind of day', 'نوع اليوم') + '"><button type="button" data-f="0" aria-pressed="' + !flare + '">' + tr('A good day', 'يوم جيد') + '</button><button type="button" data-f="1" aria-pressed="' + flare + '">' + tr('A flare day', 'يوم نوبة') + '</button></div>' +
+        '<div class="meter" role="img" aria-label="' + tr(left + ' of 12 energy points left', 'بقي ' + left + ' من 12 نقطة طاقة') + '">' + Array.apply(null, Array(MAX)).map(function (_, k) { return '<i class="' + (k < left ? 'on' : '') + '"></i>'; }).join('') + '</div>' +
+        '<p class="e-left"><b>' + left + '</b> ' + tr('of 12 energy points left', 'من 12 نقطة طاقة متبقية') + '</p>' +
+        '<div class="chips">' + D.energy.map(function (a, i) { var on = picked.indexOf(i) > -1; return '<button type="button" class="chip e-chip' + (!on && cost(i) > left ? ' no' : '') + '" aria-pressed="' + on + '" data-i="' + i + '">' + L(a.t) + '<b>' + cost(i) + '</b></button>'; }).join('') + '</div>' +
+        '<div class="result" aria-live="polite">' + (note ? note + ' ' : '') + msg + '<small>' + tr('Energy points are only a way to picture fatigue. Real days differ from person to person.', 'نقاط الطاقة مجرد طريقة لتصوّر التعب. الأيام الحقيقية تختلف من شخص إلى آخر.') + '</small></div>';
+      $$('.seg button', el).forEach(function (b) {
+        b.onclick = function () {
+          var f = b.dataset.f === '1'; if (f === flare) return; flare = f; var dropped = 0;
+          while (picked.reduce(function (t, i) { return t + cost(i); }, 0) > MAX) { picked.pop(); dropped++; }
+          draw(dropped ? tr('The same plan no longer fits: ' + dropped + ' activities had to go.', 'الخطة نفسها لم تعد ممكنة: أُلغيت ' + dropped + ' أنشطة.') : '');
+        };
+      });
+      $$('.e-chip', el).forEach(function (b) {
+        b.onclick = function () {
+          var i = +b.dataset.i, at = picked.indexOf(i);
+          if (at > -1) picked.splice(at, 1); else if (cost(i) > left) { toast(tr('Not enough energy left for that', 'لا تكفي الطاقة المتبقية لذلك')); return; } else picked.push(i);
+          draw(); var again = $('.e-chip[data-i="' + i + '"]', el); if (again) again.focus({ preventScroll: true });
+        };
+      });
+    }
+    draw();
+  });
+
   /* ---------- dialogs ---------- */
   function toast(m) { var t = $('.toast') || document.body.appendChild(Object.assign(document.createElement('div'), { className: 'toast' })); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove('on'); }, 2200); }
   function share(text, path) {
@@ -269,6 +370,7 @@
       if (!pl.length) { toast(tr('Choose at least one pledge', 'اختر تعهدًا واحدًا على الأقل')); return; }
       member = { name: $('#c-name', d).value.trim(), pledges: pl, since: member ? member.since : new Date().toISOString() };
       store.set('btj-club', JSON.stringify(member));
+      confetti();
       $$('.club-btn').forEach(function (b) { b.innerHTML = clubLabel(); });
       clubCard();
     };
@@ -302,7 +404,7 @@
     (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1300), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(step); })(performance.now());
   }
 
-  function renderAll() { chrome(); statics(); parts.forEach(function (f) { f(); }); observe(); }
+  function renderAll() { chrome(); statics(); parts.forEach(function (f) { f(); }); observe(); jo.label(); }
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-lang],[data-act],.burger,.nav a'); if (!t) return;
@@ -311,5 +413,18 @@
     else if (t.dataset.act === 'connect') connect();
     else if (t.classList.contains('burger')) { var o = t.getAttribute('aria-expanded') !== 'true'; t.setAttribute('aria-expanded', o); $('#nav').classList.toggle('open', o); }
   });
+  var bar = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'scrollbar' }));
+  var top = document.body.appendChild(Object.assign(document.createElement('button'), { className: 'totop', type: 'button', innerHTML: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' }));
+  top.onclick = function () { scrollTo({ top: 0, behavior: 'smooth' }); };
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')';
+    top.classList.toggle('on', scrollY > 700);
+    document.body.classList.toggle('scrolled', scrollY > 40);
+  }
+  addEventListener('scroll', onScroll, { passive: true });
   renderAll();
+  jo.hello();
+  top.setAttribute('aria-label', tr('Back to top', 'العودة إلى الأعلى'));
+  onScroll();
 })();

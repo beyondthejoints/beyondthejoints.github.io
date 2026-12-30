@@ -159,6 +159,74 @@ window.BTJ = {
     { t: { en: 'Talk about it', ar: 'تحدّث عن حالتك' }, d: { en: 'Tell family, friends, teachers or managers what helps. Support makes a real difference.', ar: 'أخبر أسرتك وأصدقاءك وأساتذتك أو مديرك بما يساعدك، فالدعم يصنع فرقًا حقيقيًا.' } }
   ],
 
+  glossary: [
+    { w: { en: 'Autoimmune', ar: 'مناعي ذاتي' }, d: { en: 'When the immune system attacks the body\'s own healthy tissue by mistake.', ar: 'عندما يهاجم جهاز المناعة أنسجة الجسم السليمة عن طريق الخطأ.' } },
+    { w: { en: 'Chronic', ar: 'مزمن' }, d: { en: 'Long-lasting. A chronic condition is managed over years, not cured in days.', ar: 'طويل الأمد. المرض المزمن يُتعامل معه على مدى سنوات ولا يُشفى في أيام.' } },
+    { w: { en: 'Inflammation', ar: 'التهاب' }, d: { en: 'The body\'s reaction that causes swelling, warmth, redness and pain.', ar: 'ردّ فعل الجسم الذي يسبب التورّم والدفء والاحمرار والألم.' } },
+    { w: { en: 'Synovium', ar: 'الغشاء الزليلي' }, d: { en: 'The thin lining inside a joint. In RA this is where inflammation starts.', ar: 'البطانة الرقيقة داخل المفصل، ومنها يبدأ الالتهاب في الروماتويد.' } },
+    { w: { en: 'Cartilage', ar: 'الغضروف' }, d: { en: 'The smooth cushion on the ends of the bones.', ar: 'الوسادة الملساء على أطراف العظام.' } },
+    { w: { en: 'Symmetrical', ar: 'متناظر' }, d: { en: 'Affecting the same joints on both sides of the body.', ar: 'يصيب المفاصل نفسها في جانبي الجسم.' } },
+    { w: { en: 'Fatigue', ar: 'الإرهاق' }, d: { en: 'Deep tiredness that rest does not fully fix.', ar: 'تعب عميق لا تزيله الراحة تمامًا.' } },
+    { w: { en: 'Flare', ar: 'نوبة' }, d: { en: 'A period when symptoms get worse.', ar: 'فترة تشتد فيها الأعراض.' } },
+    { w: { en: 'Remission', ar: 'هدأة' }, d: { en: 'A period when symptoms are very mild or absent.', ar: 'فترة تكون فيها الأعراض خفيفة جدًا أو غائبة.' } },
+    { w: { en: 'Diagnosis', ar: 'التشخيص' }, d: { en: 'When a doctor identifies the condition, using an examination, blood tests and scans.', ar: 'تحديد الطبيب للمرض بالفحص السريري وتحاليل الدم والأشعة.' } },
+    { w: { en: 'Rheumatologist', ar: 'طبيب الروماتيزم' }, d: { en: 'A doctor who specialises in joints and autoimmune conditions.', ar: 'طبيب مختص في أمراض المفاصل والمناعة الذاتية.' } },
+    { w: { en: 'Osteoarthritis', ar: 'الفُصال العظمي' }, d: { en: 'A different joint condition, linked to wear of the cartilage over time. Often called wear-and-tear arthritis.', ar: 'حالة مختلفة تصيب المفاصل وترتبط بتآكل الغضروف مع الوقت، وتُعرف بخشونة المفاصل.' } }
+  ],
+
+  /* c: energy cost on [a good day, a flare day]; the day's budget is 12 */
+  energy: [
+    { t: { en: 'Shower and get dressed', ar: 'الاستحمام وارتداء الملابس' }, c: [1, 2] },
+    { t: { en: 'Make breakfast', ar: 'تحضير الفطور' }, c: [1, 2] },
+    { t: { en: 'Drive to university or work', ar: 'القيادة إلى الجامعة أو العمل' }, c: [1, 2] },
+    { t: { en: 'Classes or work', ar: 'المحاضرات أو العمل' }, c: [2, 3] },
+    { t: { en: 'Carry the shopping', ar: 'حمل المشتريات' }, c: [1, 3] },
+    { t: { en: 'Cook dinner', ar: 'طبخ العشاء' }, c: [1, 2] },
+    { t: { en: 'Meet friends', ar: 'لقاء الأصدقاء' }, c: [2, 3] },
+    { t: { en: 'Go for a walk', ar: 'المشي' }, c: [1, 2] },
+    { t: { en: 'Study or housework', ar: 'المذاكرة أو أعمال المنزل' }, c: [1, 3] },
+    { t: { en: 'Family gathering', ar: 'اجتماع العائلة' }, c: [1, 3] }
+  ],
+
+  /* Jo, the little joint who guides visitors: tips per page */
+  jo: {
+    hello: { en: 'Hi, I am Jo, a little joint! Tap me whenever you want a tip.', ar: 'مرحبًا، أنا جو، مفصل صغير! اضغط عليّ كلما أردت معلومة.' },
+    home: [
+      { en: 'Tap the red points on the hand. Each one has a fact.', ar: 'اضغط على النقاط الحمراء في اليد. لكل نقطة معلومة.' },
+      { en: 'New here? Start with Understanding RA.', ar: 'جديد هنا؟ ابدأ بقسم فهم الروماتويد.' },
+      { en: 'RA can start at any age. Even in your twenties.', ar: 'الروماتويد قد يبدأ في أي عمر، حتى في العشرينات.' }
+    ],
+    understanding: [
+      { en: 'Drag the slider and watch what happens to a joint like me.', ar: 'اسحب المؤشر وشاهد ما يحدث لمفصل مثلي.' },
+      { en: 'A word looks scary? Search it in the simple glossary below.', ar: 'كلمة تبدو صعبة؟ ابحث عنها في قائمة المصطلحات المبسّطة.' },
+      { en: 'My lining is called the synovium. Fancy name, thin layer.', ar: 'بطانتي تسمى الغشاء الزليلي. اسم كبير لطبقة رقيقة.' }
+    ],
+    symptoms: [
+      { en: 'Tap any card to open it.', ar: 'اضغط على أي بطاقة لفتحها.' },
+      { en: 'Stiff for more than 30 minutes every morning? Worth telling a doctor.', ar: 'تيبّس لأكثر من 30 دقيقة كل صباح؟ يستحق أن تخبر به الطبيب.' },
+      { en: 'Fatigue is real, even when nobody can see it.', ar: 'التعب حقيقي حتى لو لم يره أحد.' }
+    ],
+    myths: [
+      { en: 'Guess first, then reveal the fact!', ar: 'خمّن أولًا ثم اكشف الحقيقة!' },
+      { en: 'Ready for the quiz? I believe in you.', ar: 'مستعد للاختبار؟ أنا أثق بك.' },
+      { en: 'I am not the same as osteoarthritis. Promise.', ar: 'الروماتويد ليس خشونة المفاصل. أعدك.' }
+    ],
+    beyond: [
+      { en: 'Tap the glowing points on the body.', ar: 'اضغط على النقاط المضيئة في الجسم.' },
+      { en: 'RA is about more than joints like me.', ar: 'الروماتويد أكبر من مجرد مفاصل مثلي.' }
+    ],
+    living: [
+      { en: 'Follow the day, hour by hour.', ar: 'تابع اليوم ساعة بساعة.' },
+      { en: 'Try the energy planner. Then try it on a flare day.', ar: 'جرّب مخطط الطاقة، ثم جرّبه في يوم النوبة.' },
+      { en: 'A kind word helps more than you think.', ar: 'الكلمة الطيبة تساعد أكثر مما تتخيل.' }
+    ],
+    about: [
+      { en: '91 young adults helped shape this website.', ar: '91 شابًا وشابة ساهموا في تشكيل هذا الموقع.' },
+      { en: 'Designed by Salwa. I am her favourite joint.', ar: 'من تصميم سلوى. وأنا مفصلها المفضّل.' }
+    ],
+    notfound: [ { en: 'Oops. Even joints get lost sometimes.', ar: 'عذرًا. حتى المفاصل تضيع أحيانًا.' } ]
+  },
+
   pledges: [
     { en: 'I will remember that RA can affect young adults too.', ar: 'سأتذكر أن الروماتويد قد يصيب الشباب أيضًا.' },
     { en: 'I will not judge someone\'s health by how they look.', ar: 'لن أحكم على صحة أحد من مظهره.' },
