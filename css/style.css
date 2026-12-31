@@ -657,7 +657,7 @@ dialog{border:3px solid var(--edge);border-radius:30px;box-shadow:10px 10px 0 va
 }
 @media print{.card,.myth{box-shadow:none}.myth{background:#fff;color:#000}}
 
-/* ================= Night (the default look) ================= */
+/* ================= Night (optional, from Display) ================= */
 .night{--edge:#f3eaf4;--drop:#a44aa6;--drop2:#ff5c84;--hl:#ff8fb0;--blush:#2d2958;--lilac:#3a2f6b;--deep:#e9c9ea;--panel:#221f47}
 .night body,.night .home{background:#14152f;color:#f3eaf4}
 .night a{color:#f3b6e6}

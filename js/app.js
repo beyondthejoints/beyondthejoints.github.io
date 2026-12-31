@@ -24,7 +24,7 @@
   var CROSS = '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var root = document.documentElement;
   function still() { return root.classList.contains('calm') || matchMedia('(prefers-reduced-motion:reduce)').matches; }
-  function comfort() { var z = store.get('btj-size'); if (z && z !== '0') root.dataset.size = z; else delete root.dataset.size; root.classList.toggle('calm', store.get('btj-calm') === '1'); root.classList.toggle('night', store.get('btj-theme') !== 'light'); var tc = $('meta[name=theme-color]'); if (tc) tc.content = store.get('btj-theme') === 'light' ? '#f9e5f3' : '#14152f'; }
+  function comfort() { var z = store.get('btj-size'); if (z && z !== '0') root.dataset.size = z; else delete root.dataset.size; root.classList.toggle('calm', store.get('btj-calm') === '1'); root.classList.toggle('night', store.get('btj-theme') === 'night'); var tc = $('meta[name=theme-color]'); if (tc) tc.content = store.get('btj-theme') === 'night' ? '#14152f' : '#f9e5f3'; }
   comfort();
   var member = null;
   try { member = JSON.parse(store.get('btj-club') || 'null'); } catch (e) {}
@@ -418,7 +418,7 @@
     var seg = function (name, cur, opts) { return '<div class="seg" role="group" aria-label="' + name + '">' + opts.map(function (o) { return '<button type="button" data-set="' + o[0] + '" aria-pressed="' + (o[0].split(':')[1] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
     var d = dialog('<h2 class="display">' + tr('Comfort settings', 'إعدادات الراحة') + '</h2><p>' + tr('Make the website easier to read and calmer to use. Your choice is saved on this device.', 'اجعل الموقع أسهل في القراءة وأهدأ في الاستخدام. يُحفظ اختيارك على هذا الجهاز.') + '</p>' +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Text size', 'حجم النص') + '</h3>' + seg(tr('Text size', 'حجم النص'), z, [['size:0', tr('Normal', 'عادي')], ['size:1', tr('Large', 'كبير')], ['size:2', tr('Larger', 'أكبر')]]) +
-      '<h3 class="h-sub" style="margin-top:18px">' + tr('Colours', 'الألوان') + '</h3>' + seg(tr('Colours', 'الألوان'), store.get('btj-theme') === 'light' ? 'light' : 'night', [['theme:night', tr('Night', 'ليلي')], ['theme:light', tr('Day', 'نهاري')]]) +
+      '<h3 class="h-sub" style="margin-top:18px">' + tr('Colours', 'الألوان') + '</h3>' + seg(tr('Colours', 'الألوان'), store.get('btj-theme') === 'night' ? 'night' : 'light', [['theme:light', tr('Day', 'نهاري')], ['theme:night', tr('Night', 'ليلي')]]) +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Movement', 'الحركة') + '</h3>' + seg(tr('Movement', 'الحركة'), calm ? '1' : '0', [['calm:0', tr('Animations on', 'الحركة مفعّلة')], ['calm:1', tr('Calm, no animations', 'هادئ بلا حركة')]]) +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Jo the joint', 'جو المفصل') + '</h3>' + seg(tr('Jo the joint', 'جو المفصل'), joOff ? '1' : '0', [['jo-off:0', tr('Show Jo', 'إظهار جو')], ['jo-off:1', tr('Hide Jo', 'إخفاء جو')]]));
     $$('[data-set]', d).forEach(function (b) {
