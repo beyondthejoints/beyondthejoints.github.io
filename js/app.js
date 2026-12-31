@@ -144,14 +144,9 @@
   });
 
   part('#joint-box', function (box) {
-    var choice = store.get('btj-knee') || 'a';
-    box.innerHTML =
-      '<div class="review"><b>' + tr('Design review', 'مراجعة التصميم') + '</b><span>' + tr('Two versions of this picture. Pick the one to keep:', 'نسختان من هذه الصورة. اختر التي ستبقى:') + '</span>' +
-      '<div class="seg"><button type="button" data-k="a">' + tr('A. Interactive drawing', 'أ. رسم تفاعلي') + '</button><button type="button" data-k="b">' + tr('B. Mockup picture', 'ب. صورة النموذج') + '</button></div></div><div id="joint-view"></div>';
+    box.innerHTML = '<div id="joint-view"></div>';
     function show() {
-      $$('.seg button', box).forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.k === choice); });
       var v = $('#joint-view');
-      if (choice === 'b') { v.innerHTML = '<img class="orig" src="assets/knee-original.jpg" width="1050" height="600" alt="' + tr('Diagram comparing a healthy joint with a joint affected by rheumatoid arthritis', 'رسم يقارن بين مفصل سليم ومفصل مصاب بالتهاب المفاصل الروماتويدي') + '">'; return; }
       v.innerHTML = '<div class="joint"><div class="joint-fig">' +
         '<svg viewBox="0 0 400 420" role="img" aria-label="' + tr('A joint changing from healthy to rheumatoid arthritis', 'مفصل يتغير من سليم إلى مصاب بالروماتويد') + '">' +
         '<ellipse class="j-capsule" cx="200" cy="235" rx="112" ry="100"/>' +
@@ -192,7 +187,6 @@
         io.observe(j);
       }
     }
-    $$('.seg button', box).forEach(function (b) { b.onclick = function () { choice = b.dataset.k; store.set('btj-knee', choice); show(); }; });
     show();
   });
 
