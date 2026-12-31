@@ -55,8 +55,10 @@
   }
 
   function fitNav() {
-    root.classList.remove('compact');
-    var w = $('.head .wrap'); if (w && w.scrollWidth > w.clientWidth + 1) root.classList.add('compact');
+    root.classList.remove('compact', 'tight');
+    var w = $('.head .wrap'), over = function () { return w && w.scrollWidth > w.clientWidth + 1; };
+    if (over()) root.classList.add('tight');
+    if (over()) root.classList.add('compact');
   }
   var fitT; addEventListener('resize', function () { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitNav); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitNav(); });
