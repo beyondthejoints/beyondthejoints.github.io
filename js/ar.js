@@ -1,5 +1,6 @@
 /* Beyond the Joints: Arabic for the text written in the pages (the English stays in the HTML). */
 window.BTJ_AR = {
+  'h.jo': 'مرحبًا، أنا جو المفصل',
   'skip': 'انتقل إلى المحتوى',
   'explore': 'استكشف',
   't.home': 'أبعد من المفاصل | لنفهم التهاب المفاصل الروماتويدي',

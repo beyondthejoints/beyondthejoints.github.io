@@ -24,7 +24,7 @@
   var CROSS = '<svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var root = document.documentElement;
   function still() { return root.classList.contains('calm') || matchMedia('(prefers-reduced-motion:reduce)').matches; }
-  function comfort() { var z = store.get('btj-size'); if (z && z !== '0') root.dataset.size = z; else delete root.dataset.size; root.classList.toggle('calm', store.get('btj-calm') === '1'); }
+  function comfort() { var z = store.get('btj-size'); if (z && z !== '0') root.dataset.size = z; else delete root.dataset.size; root.classList.toggle('calm', store.get('btj-calm') === '1'); root.classList.toggle('night', store.get('btj-theme') !== 'light'); var tc = $('meta[name=theme-color]'); if (tc) tc.content = store.get('btj-theme') === 'light' ? '#f9e5f3' : '#14152f'; }
   comfort();
   var member = null;
   try { member = JSON.parse(store.get('btj-club') || 'null'); } catch (e) {}
@@ -38,7 +38,7 @@
     var links = NAV.map(function (n) { return '<a href="' + n[0] + '.html"' + (page === n[0] ? ' aria-current="page"' : '') + '>' + tr(n[1], n[2]) + '</a>'; }).join('');
     $('#chrome-top').innerHTML =
       '<div class="strip"><div class="wrap"><button type="button" data-act="connect">' + tr('Connect with us', 'تواصل معنا') + '</button>' +
-      '<button type="button" data-act="comfort" class="aa"><b aria-hidden="true">Aa</b> ' + tr('Text size', 'حجم النص') + '</button>' +
+      '<button type="button" data-act="comfort" class="aa"><b aria-hidden="true">Aa</b> ' + tr('Display', 'العرض') + '</button>' +
       '<div class="lang" role="group" aria-label="' + tr('Language', 'اللغة') + '"><button type="button" data-lang="en" aria-pressed="' + (lang === 'en') + '">ENG</button><button type="button" data-lang="ar" aria-pressed="' + (lang === 'ar') + '">عربي</button></div></div></div>' +
       '<header class="head"><div class="wrap">' + logo() +
       '<nav class="nav" id="nav" aria-label="' + tr('Main', 'الرئيسية') + '">' + links + '<button type="button" class="btn club-btn" data-act="club">' + clubLabel() + '</button></nav>' +
@@ -84,10 +84,10 @@
     }
     btn.innerHTML = joSvg();
     btn.onclick = function () { var tips = D.jo[page] || D.jo.home; n = (n + 1) % tips.length; say(L(tips[n]), n % 2 ? 'wow' : ''); };
-    $('.jo-x', el).onclick = function () { el.remove(); store.set('btj-jo-off', '1'); toast(tr('Jo is hidden. Bring Jo back from Text size.', 'تم إخفاء جو. يمكنك إعادته من حجم النص.')); };
+    $('.jo-x', el).onclick = function () { el.remove(); store.set('btj-jo-off', '1'); toast(tr('Jo is hidden. Bring Jo back from Display.', 'تم إخفاء جو. يمكنك إعادته من العرض.')); };
     bub.onclick = function () { bub.hidden = true; };
     return { el: el, say: say, label: function () { btn.setAttribute('aria-label', tr('Jo the joint: tap for a tip', 'جو المفصل: اضغط للحصول على معلومة')); $('.jo-x', el).setAttribute('aria-label', tr('Hide Jo', 'إخفاء جو')); bub.hidden = true; },
-      hello: function () { setTimeout(function () { if (store.get('btj-jo-met')) btn.onclick(); else { store.set('btj-jo-met', '1'); say(L(D.jo.hello), 'wow', 8000); } }, 1400); } };
+      hello: function () { setTimeout(function () { if (store.get('btj-jo-met')) { if (innerWidth > 860) btn.onclick(); } else { store.set('btj-jo-met', '1'); say(L(D.jo.hello), 'wow', 8000); } }, 1400); } };
   })();
   function confetti() {
     if (still()) return;
@@ -214,7 +214,7 @@
   part('#myths', function (el) {
     el.innerHTML = D.myths.map(function (m) {
       return '<article class="card myth reveal"><span class="badge m">' + tr('MYTH', 'خرافة') + '</span><p class="m-text">' + L(m.m) + '</p>' +
-        '<button type="button" class="rev" aria-expanded="false">' + tr('Reveal the fact', 'اكشف الحقيقة') + ARROW + '</button>' +
+        '<button type="button" class="rev" aria-expanded="false">' + tr('Flip the card', 'اقلب البطاقة') + ARROW + '</button>' +
         '<div class="f-wrap"><div><span class="badge f">' + tr('FACT', 'حقيقة') + '</span><p class="f-text">' + L(m.f) + '</p><p class="f-more">' + L(m.x) + '</p></div></div></article>';
     }).join('');
     var cnt = $('#myths-count');
@@ -418,6 +418,7 @@
     var seg = function (name, cur, opts) { return '<div class="seg" role="group" aria-label="' + name + '">' + opts.map(function (o) { return '<button type="button" data-set="' + o[0] + '" aria-pressed="' + (o[0].split(':')[1] === cur) + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
     var d = dialog('<h2 class="display">' + tr('Comfort settings', 'إعدادات الراحة') + '</h2><p>' + tr('Make the website easier to read and calmer to use. Your choice is saved on this device.', 'اجعل الموقع أسهل في القراءة وأهدأ في الاستخدام. يُحفظ اختيارك على هذا الجهاز.') + '</p>' +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Text size', 'حجم النص') + '</h3>' + seg(tr('Text size', 'حجم النص'), z, [['size:0', tr('Normal', 'عادي')], ['size:1', tr('Large', 'كبير')], ['size:2', tr('Larger', 'أكبر')]]) +
+      '<h3 class="h-sub" style="margin-top:18px">' + tr('Colours', 'الألوان') + '</h3>' + seg(tr('Colours', 'الألوان'), store.get('btj-theme') === 'light' ? 'light' : 'night', [['theme:night', tr('Night', 'ليلي')], ['theme:light', tr('Day', 'نهاري')]]) +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Movement', 'الحركة') + '</h3>' + seg(tr('Movement', 'الحركة'), calm ? '1' : '0', [['calm:0', tr('Animations on', 'الحركة مفعّلة')], ['calm:1', tr('Calm, no animations', 'هادئ بلا حركة')]]) +
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Jo the joint', 'جو المفصل') + '</h3>' + seg(tr('Jo the joint', 'جو المفصل'), joOff ? '1' : '0', [['jo-off:0', tr('Show Jo', 'إظهار جو')], ['jo-off:1', tr('Hide Jo', 'إخفاء جو')]]));
     $$('[data-set]', d).forEach(function (b) {
