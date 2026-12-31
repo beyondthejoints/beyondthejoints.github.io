@@ -54,6 +54,13 @@
       '<p class="fine">' + tr('A senior capstone project by Salwa Bawazir, Department of Visual Communication, Dar Al-Hekma University, 2026.', 'مشروع تخرّج من إعداد سلوى باوزير، قسم الاتصال البصري، جامعة دار الحكمة، 2026.') + ' ' + tr('Content last updated December 2026.', 'آخر تحديث للمحتوى: ديسمبر 2026.') + '</p></div></footer>';
   }
 
+  function fitNav() {
+    root.classList.remove('compact');
+    var w = $('.head .wrap'); if (w && w.scrollWidth > w.clientWidth + 1) root.classList.add('compact');
+  }
+  var fitT; addEventListener('resize', function () { cancelAnimationFrame(fitT); fitT = requestAnimationFrame(fitNav); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitNav(); });
+
   function statics() {
     $$('[data-i18n]').forEach(function (el) {
       if (el._en === undefined) el._en = el.innerHTML;
@@ -423,7 +430,7 @@
       '<h3 class="h-sub" style="margin-top:18px">' + tr('Jo the joint', 'جو المفصل') + '</h3>' + seg(tr('Jo the joint', 'جو المفصل'), joOff ? '1' : '0', [['jo-off:0', tr('Show Jo', 'إظهار جو')], ['jo-off:1', tr('Hide Jo', 'إخفاء جو')]]));
     $$('[data-set]', d).forEach(function (b) {
       b.onclick = function () {
-        var kv = b.dataset.set.split(':'); store.set('btj-' + kv[0], kv[1]); comfort();
+        var kv = b.dataset.set.split(':'); store.set('btj-' + kv[0], kv[1]); comfort(); fitNav();
         if (kv[0] === 'jo-off') { if (kv[1] === '1') jo.el.remove(); else document.body.appendChild(jo.el); }
         if (kv[0] === 'calm') parts[0]();
         comfortDlg();
@@ -451,7 +458,7 @@
     (function step(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1300), v = to * (1 - Math.pow(1 - k, 3)); el.textContent = v.toFixed(dec); if (k < 1) requestAnimationFrame(step); })(performance.now());
   }
 
-  function renderAll() { chrome(); statics(); parts.forEach(function (f) { f(); }); observe(); jo.label(); }
+  function renderAll() { chrome(); statics(); parts.forEach(function (f) { f(); }); observe(); jo.label(); fitNav(); }
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-lang],[data-act],.burger,.nav a'); if (!t) return;

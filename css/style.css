@@ -777,3 +777,38 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* an opened symptom card does not stretch its neighbour */
 #sym-grid,#sym-mini{align-items:start}
+
+/* ---------- any text size: nothing overlaps ---------- */
+h1,h2,h3{overflow-wrap:break-word}
+.bar-row{grid-template-columns:minmax(0,1fr) auto}
+/* the menu folds into the button whenever the links do not fit (large text, Arabic, narrow windows) */
+.compact .burger{display:block}
+.compact .nav{position:absolute;inset-inline:12px;top:calc(100% - 4px);flex-direction:column;align-items:stretch;padding:12px;display:none;border:3px solid var(--edge);border-radius:26px;box-shadow:0 6px 0 var(--drop);max-height:calc(100vh - 120px);overflow:auto}
+html:not(.night).compact .nav{background:#fff}
+.compact .nav.open{display:flex}
+.compact .nav a{font-size:1.2rem;padding:12px 16px}
+.head .wrap{flex-wrap:nowrap}
+.head .club-btn,.logo{flex:none}
+@media(min-width:861px){
+  .hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto auto auto 1fr auto;column-gap:48px;align-items:start;min-height:0}
+  .hero-in>.hi,.hero-in>h1,.hero-in>.btn{grid-column:1;justify-self:start}
+  .hero-in>h1{max-width:none}
+  .hero .btn{margin-bottom:30px}
+  .hand{grid-column:2;grid-row:1/span 4;position:relative;inset:auto;top:auto;width:100%;margin-top:6px}
+  .hand-cap{grid-column:2;grid-row:5;position:relative;inset:auto;top:auto;justify-self:end;margin:-34px 28px 0;max-width:min(360px,90%)}
+  .hero-pad{grid-column:1/-1;height:40px}
+}
+@media(max-width:860px){
+  .h-page{font-size:clamp(1.6rem,9vw,2.3rem)}
+  .hero h1,[lang=ar] .hero h1{font-size:clamp(1.5rem,7.6vw,2.4rem)}
+  .h-sec{font-size:clamp(1.3rem,7vw,1.6rem)}
+  .strip button{font-size:clamp(.72rem,3.4vw,.86rem)}
+  .stat{flex-wrap:wrap}
+}
+@media(min-width:861px){.hand-cap{grid-row:1/span 5;align-self:start;margin-top:calc(69.6% - 26px)}}
+/* step numbers sit in the flow, so no text size can push a heading under them */
+.step{padding-top:22px}
+.step::before{position:static;display:inline-block;margin-bottom:10px}
+@media(max-width:860px){.step{padding-top:18px}}
+.seg{border-radius:26px}
+.seg button{flex:1 1 auto}
