@@ -409,3 +409,90 @@ ol.refs a{word-break:break-word}
 @media(max-width:860px){.jo-btn{width:54px}.jo-bubble{margin-bottom:40px;font-size:.95rem}.jo-x{opacity:1}.tile.has-ico{padding-inline-start:86px}.ico{width:50px;height:50px;inset-inline-start:18px}.totop{bottom:16px;inset-inline-end:16px}}
 @media(prefers-reduced-motion:reduce){.jo-btn,.jo-eyes,.jo-arm,.spark{animation:none!important}}
 @media print{.jo,.totop,.scrollbar{display:none}}
+
+/* ---------- round three: comfort, contrast, targets ---------- */
+:root{--red-ink:#a80b32;--green-ink:#2c6410}
+html{scroll-padding-top:120px}
+html[data-size="1"]{font-size:112.5%}
+html[data-size="2"]{font-size:125%}
+h1,h2,h3,.q{text-wrap:balance}
+p{text-wrap:pretty}
+main p{max-width:72ch}
+.center p,.quiz p{margin-inline:auto}
+a,button,input,label{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.foot :focus-visible,.sec.deep :focus-visible,.result :focus-visible,.hand-cap :focus-visible,.tile[style] :focus-visible,.tile[style]:focus-visible,.btn:focus-visible{outline-color:#fff;box-shadow:0 0 0 6px var(--navy)}
+/* contrast */
+.strip,.strip button{color:var(--deep)}
+.lang{border-color:var(--deep)}
+.lang button[aria-pressed=true]{background:var(--deep)}
+.badge.m{color:var(--red-ink)}
+.badge.f,.helps b,.tile .seen{color:var(--green-ink)}
+.callout h3,.review b{color:var(--red-ink)}
+.quiz .tf button.ok{color:var(--green-ink);border-color:var(--green-ink)}
+.quiz .tf button.no{color:var(--red-ink);border-color:var(--red-ink)}
+.quiz .fb h3.ok{color:var(--green-ink)}.quiz .fb h3.no{color:var(--red-ink)}
+.quiz .tf button .tick{width:.9em;height:.9em;margin-inline-end:10px;vertical-align:-.08em}
+.step::before{color:var(--line)}
+/* targets: 44px and up */
+.strip .wrap{min-height:52px;gap:10px 22px}
+.strip button{min-height:44px;padding:6px 8px}
+.strip .aa b{font-weight:700;font-size:1.05em}
+.lang button{min-height:40px;padding:6px 16px;font-size:.95rem}
+.nav a{min-height:44px;display:inline-flex;align-items:center}
+.seg button{min-height:44px}
+.chip{min-height:46px;display:inline-flex;align-items:center}
+.myth{cursor:pointer}.myth.open{cursor:auto}
+.myth .rev{min-height:44px}
+.count{margin-inline-start:14px}
+.jspot{width:44px;height:44px;margin:-22px;font-size:1rem}
+.bspot{width:44px;height:44px;margin:-22px}
+.range{height:44px}
+.dlg .x{width:44px;height:44px}
+.dlg input[type=checkbox],#ck-long{width:24px!important;height:24px!important}
+.dlg label.pl{min-height:52px;align-items:center}
+.dlg input[type=text]{min-height:50px}
+.dlg .seg{display:flex}
+.dlg .seg button{flex:1}
+.jo-x{width:30px;height:30px;font-size:1.05rem}
+.jo-x::after{content:"";position:absolute;inset:-8px}
+.stages{margin-block:10px 2px;display:flex}
+.stages button{flex:1;padding-inline:10px;font-size:.95rem;line-height:1.15}
+/* hand caption controls */
+.hand-cap .ctl{display:flex;gap:8px;margin-top:10px}
+.hand-cap .ctl button{min-height:40px;padding:4px 14px;border-radius:99px;border:1.5px solid #fff8;background:none;color:#fff;font-size:.92rem}
+.hand-cap .ctl button:hover{background:#fff2}
+/* Jo and back-to-top step aside while reading down */
+.jo{transition:transform .3s,opacity .3s}
+.going-down .jo{transform:translateY(120%);opacity:0;pointer-events:none}
+.going-down .jo>*{pointer-events:none}
+.jo-bubble{cursor:pointer}
+/* small screens: a shorter sticky header, a roomier menu */
+@media(max-width:860px){
+  .head .wrap,.scrolled .head .wrap{min-height:64px}
+  .logo{font-size:1.3rem}
+  .nav a{min-height:52px;font-size:1.2rem}
+  .nav{max-height:calc(100vh - 64px);overflow:auto}
+  html{scroll-padding-top:84px}
+  .hero h1{font-weight:400}
+  .myth .m-text,.myth .f-text{font-size:1.25rem;padding-inline:6px}
+  .myth .rev,.myth .f-more{padding-inline:6px}
+  .stages{flex-direction:column;border-radius:20px}
+  .strip .aa{margin-inline-end:auto}
+}
+@media(max-width:480px){.strip .wrap{justify-content:flex-start;padding-inline:14px}.strip{font-size:.9rem}.count{display:block;margin:10px 0 0}}
+/* calm mode: the same as the system's reduce-motion setting */
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm{scroll-behavior:auto}
+.calm.js .reveal{opacity:1;transform:none}
+@media(forced-colors:active){.spot i,.bspot,.jspot{forced-color-adjust:none}.btn,.chip,.card{border:1px solid}}
+@media print{
+  .strip,.head .nav,.burger,.club-btn,.foot .wave,.review,.confetti,.toast{display:none!important}
+  .head{position:static;box-shadow:none}
+  body,.home{background:#fff}
+  .js .reveal{opacity:1;transform:none}
+  .card{box-shadow:none;border:1px solid var(--lilac);break-inside:avoid}
+  .sym .more,.myth .f-wrap{grid-template-rows:1fr}
+  .myth .rev{display:none}
+  a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;word-break:break-all}
+}

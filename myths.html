@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Beyond the Joints">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#8e3a8c">
-<script>document.documentElement.className='js';try{if(localStorage.getItem('btj-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}}catch(e){}</script>
+<script>document.documentElement.className='js';try{if(localStorage.getItem('btj-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}var z=localStorage.getItem('btj-size');if(z&&z!=='0')document.documentElement.dataset.size=z;if(localStorage.getItem('btj-calm')==='1')document.documentElement.classList.add('calm')}catch(e){}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
 <div class="wrap">
   <h1 class="h-page" data-i18n="m.h1">Myths vs. Facts</h1>
   <p class="lead" style="margin-bottom:14px" data-i18n="m.lead">Think you know RA? Let's clear up some common misconceptions.</p>
-  <p style="margin-bottom:30px"><button type="button" class="btn ghost" id="myths-all" data-i18n="m.all">Reveal all the facts</button></p>
+  <p style="margin-bottom:30px"><button type="button" class="btn ghost" id="myths-all" data-i18n="m.all">Reveal all the facts</button> <span id="myths-count" class="muted count" aria-live="polite"></span></p>
   <div class="myths" id="myths"></div>
 </div>
 
