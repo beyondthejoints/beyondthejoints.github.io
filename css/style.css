@@ -774,3 +774,6 @@ a,button{-webkit-tap-highlight-color:transparent}
   .jo-x{inset-inline-start:auto;inset-inline-end:-4px}
   .totop{bottom:84px}
 }
+
+/* an opened symptom card does not stretch its neighbour */
+#sym-grid,#sym-mini{align-items:start}
